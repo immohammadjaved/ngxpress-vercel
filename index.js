@@ -1,8 +1,30 @@
-// Vercel zero-config Express entry point
-// This file serves as the main entry point for Vercel's zero-config Express deployment
+// Vercel Express entry point
+// This file serves as the main entry point for Vercel Express deployment
+
+const express = require('express');
+
+// Create Express app
+const app = express();
+
+// Add basic middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Add explicit routes for Vercel to detect
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+app.get('/api/test', (req, res) => {
+  res.json({ message: 'Test route working' });
+});
 
 // Import the built Express app from the dist folder
 const expressApp = require('./dist/ngxpress/server/server.mjs');
+const mainApp = expressApp.default;
 
-// Export the Express app as default for Vercel zero-config
-module.exports = expressApp.default;
+// Use the main app as middleware
+app.use(mainApp);
+
+// Export the Express app for Vercel
+module.exports = app;
