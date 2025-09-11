@@ -1,5 +1,5 @@
-// Vercel Express entry point
-// This file serves as the main entry point for Vercel Express deployment
+// Vercel API Function entry point
+// This file serves as the main entry point for Vercel Functions
 
 const express = require('express');
 
@@ -20,11 +20,11 @@ app.get('/api/test', (req, res) => {
 });
 
 // Import the built Express app from the dist folder
-const expressApp = require('./dist/ngxpress/server/server.mjs');
+const expressApp = require('../dist/ngxpress/server/server.mjs');
 const mainApp = expressApp.default;
 
 // Use the main app as middleware
 app.use(mainApp);
 
-// Export the Express app for Vercel
+// Export the Express app for Vercel Functions
 module.exports = app;
